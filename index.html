@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="الفجر للألبسة المهنية الموحدة والتطريز والطباعة والتفصيل حسب الطلب">
+  <title>الفجر للألبسة المهنية الموحدة | ALFAJR UNIFORM</title>
+  <link rel="icon" href="images/logo.webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- 1. رأس الموقع والتنقل -->
+  <header class="header">
+    <div class="topbar"><div class="wrap topbar-inner">
+      <span>الألبسة المهنية • التطريز والطباعة • التفصيل حسب الطلب</span>
+      <a href="tel:+963956600826" dir="ltr">+963 956 600 826</a>
+    </div></div>
+    <div class="wrap nav">
+      <a class="brand" href="#home">
+        <img src="images/logo.webp" alt="شعار شركة الفجر">
+        <span><strong>الفجر للألبسة المهنية</strong><small>ALFAJR UNIFORM</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">☰ القائمة</button>
+      <nav id="navLinks" aria-label="القائمة الرئيسية">
+        <a href="#home">الرئيسية</a><a href="#products">المنتجات</a>
+        <a href="#custom">تفصيل خاص</a><a href="#about">من نحن</a><a href="#contact">التواصل</a>
+      </nav>
+      <div class="actions">
+        <button class="outline small" id="accountButton">حسابي</button>
+        <button class="gold small" id="cartButton">سلة الطلبات <span id="cartCount" class="count">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. الصفحة الرئيسية -->
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">ALFAJR UNIFORM</span>
+          <h1>هوية مهنية تليق <span>بكل فريق.</span></h1>
+          <p>ألبسة مهنية موحدة للمطاعم والفنادق والمشافي والمعامل والشركات، مع إمكانية التفصيل والتطريز والطباعة حسب طلبك.</p>
+          <div class="hero-actions"><a class="button ghost" href="https://github.com/nassrmohamadiyad-sudo/alfajruniform.sy" target="_blank" rel="noopener noreferrer">GitHub Repository</a><a class="button gold" href="#products">استكشف المنتجات</a><a class="button ghost" href="#custom">صمّم زيّك الخاص</a></div>
+          <div class="manager"><img src="images/manager.webp" alt="محمد إياد نصر"><div><strong>محمد إياد نصر</strong><small>إدارة الفجر للألبسة المهنية الموحدة</small></div></div>
+        </div>
+        <div class="hero-picture">
+          <img src="images/banner.webp" alt="الغلاف الرسمي للفجر للألبسة المهنية الموحدة">
+          <div class="hero-caption"><span>أزياء العمل والتجهيزات المهنية</span><span>تفصيل • تطريز • طباعة</span></div>
+        </div>
+      </div>
+    </section>
+    <div class="services">
+      <div class="wrap service-grid">
+        <div><span class="service-icon">✂</span><strong>تفصيل حسب الطلب</strong><small>اختر الموديل والمقاسات</small></div>
+        <div><span class="service-icon">✦</span><strong>تطريز وطباعة</strong><small>أضف شعار مؤسستك</small></div>
+        <div><span class="service-icon">▦</span><strong>طلبات المؤسسات</strong><small>اطلب عرض سعر للكميات</small></div>
+        <div><span class="service-icon">☎</span><strong>تواصل مباشر</strong><small>ناقش التفاصيل عبر واتساب</small></div>
+      </div>
+    </div>
+
+    <!-- 3. كتالوج المنتجات: يتم إنشاء البطاقات بواسطة JavaScript -->
+    <section class="section wrap" id="products">
+      <div class="section-heading"><div><span class="eyebrow dark">الكتالوج</span><h2>تسوّق حسب مجال عملك</h2><p>اختر المنتج والمقاس واللون والكمية للحصول على عرض سعر.</p></div><a class="text-link" href="#custom">لم تجد الموديل المطلوب؟</a></div>
+      <div class="filters">
+        <label class="sr-only" for="search">ابحث في المنتجات</label>
+        <input type="search" id="search" placeholder="ابحث عن زي طبي، مريول، خوذة...">
+        <label class="sr-only" for="sort">ترتيب المنتجات</label>
+        <select id="sort"><option value="default">الترتيب الافتراضي</option><option value="name">ترتيب الاسم</option></select>
+      </div>
+      <div id="categories" class="categories" aria-label="تصنيفات المنتجات"></div>
+      <p class="results" id="results" aria-live="polite"></p>
+      <div id="productGrid" class="product-grid"></div>
+      <p class="note">الكتالوج نموذج تجريبي، والصور مأخوذة من غلاف الشركة للعرض التوضيحي. السعر والمواصفات والتوفر تُحدد عند التواصل؛ ولا تعني صورة توضيحية أن المنتج يحمل شهادة حماية.</p>
+    </section>
+
+    <!-- 4. نموذج تفصيل خاص: تطبيق لأنواع input من درس HTML -->
+    <section class="section custom-section" id="custom">
+      <div class="wrap custom-grid">
+        <div class="custom-intro">
+          <span class="eyebrow">صناعة حسب احتياجاتك</span>
+          <h2>فكرتك، تصميمنا.</h2>
+          <p>هل تحتاج موديلًا خاصًا لمؤسستك؟ أخبرنا بما تحتاجه واختر اللون والكمية، وأرفق صورة مرجعية إن وجدت.</p>
+          <div class="tailor-image" role="img" aria-label="الخياطة والتفصيل من غلاف الشركة"></div>
+          <ul><li>اختيار الألوان والموديلات</li><li>إضافة شعار الشركة بالتطريز أو الطباعة</li><li>طلب ألبسة لفريق العمل بالكامل</li></ul>
+        </div>
+        <form id="customForm" class="form-panel">
+          <h3>طلب تصميم خاص</h3>
+          <div class="fields">
+            <label for="customerName">الاسم أو اسم المؤسسة<input id="customerName" name="name" type="text" required autocomplete="name" placeholder="اسمك أو شركتك"></label>
+            <label for="customerEmail">البريد الإلكتروني<input id="customerEmail" name="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
+            <label for="customerPhone">رقم الهاتف<input id="customerPhone" name="phone" type="tel" autocomplete="tel" placeholder="+963 ..." required></label>
+            <label for="customCategory">مجال العمل<select id="customCategory" name="category" required><option value="">اختر المجال</option><option>مطاعم</option><option>فنادق</option><option>مشافي</option><option>معامل وشركات</option><option>أمن وسلامة</option><option>بياضات</option><option>إطفاء</option><option>أخرى</option></select></label>
+            <label for="customQuantity">الكمية المطلوبة<input id="customQuantity" name="quantity" type="number" min="1" max="100000" value="10" required></label>
+            <label for="customColor">اللون المطلوب<input id="customColor" name="color" type="color" value="#142b49"></label>
+            <label for="deliveryDate">تاريخ التسليم المرغوب<input id="deliveryDate" name="date" type="date"></label>
+            <label for="referenceFile">صورة مرجعية للموديل<input id="referenceFile" name="reference" type="file" accept="image/*"><small>تُرسل الصورة يدويًا داخل واتساب.</small></label>
+            <label class="full" for="details">تفاصيل التصميم<textarea id="details" name="details" rows="4" placeholder="نوع القماش، المقاسات، الشعار، الموديل... " required></textarea></label>
+            <label class="check full"><input type="checkbox" id="logoOption" name="logo"> أرغب بتطريز أو طباعة شعار المؤسسة</label>
+          </div>
+          <button type="submit" class="gold wide">جهّز الطلب عبر واتساب</button>
+          <p class="note">سيُفتح واتساب مع تفاصيل طلبك. لن يُرسل شيء تلقائيًا أو تُرفع ملفات.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 5. الإدارة والتواصل -->
+    <section class="section wrap about" id="about">
+      <img src="images/manager.webp" alt="محمد إياد نصر، إدارة الفجر">
+      <div><span class="eyebrow dark">من نحن</span><h2>الفجر للألبسة المهنية الموحدة</h2><p>نتخصص في تجهيز احتياجات الألبسة المهنية والبياضات لمختلف قطاعات العمل، مع خدمات التصميم الخاص والتطريز والطباعة لتعبّر ملابس فريقك عن هوية مؤسستك.</p><strong>بإدارة محمد إياد نصر</strong></div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap footer-grid">
+      <div><div class="brand footer-brand"><img src="images/logo.webp" alt="شعار الفجر"><span><strong>الفجر للألبسة المهنية الموحدة</strong><small>ALFAJR UNIFORM</small></span></div><p>للاستفسارات وطلبات عروض الأسعار والتفصيل.</p></div>
+      <div><h3>الأقسام</h3><a href="#products">المنتجات</a><a href="#custom">التصميم الخاص</a><a href="#about">الإدارة</a></div>
+      <div><h3>تواصل معنا</h3><a href="tel:+963956600826" dir="ltr">+963 956 600 826</a><a href="mailto:Alfajruniform89@gmail.com" dir="ltr">Alfajruniform89@gmail.com</a><a href="https://wa.me/963956600826" target="_blank" rel="noopener noreferrer">واتساب</a></div>
+    </div>
+    <div class="wrap copyright">© <span id="year"></span> ALFAJR UNIFORM — نموذج تدريبي للموقع</div>
+  </footer>
+
+  <!-- 6. النوافذ التفاعلية -->
+  <dialog id="productDialog"><div class="dialog-head"><h2 id="productTitle">المنتج</h2><button class="close" data-close="productDialog" aria-label="إغلاق">×</button></div><div id="productContent"></div></dialog>
+  <dialog id="cartDialog"><div class="dialog-head"><h2>سلة طلبات عرض السعر</h2><button class="close" data-close="cartDialog" aria-label="إغلاق">×</button></div><div id="cartItems"></div><div id="cartSummary"></div><button id="sendCart" class="gold wide">اطلب عرض السعر عبر واتساب</button><p class="note">لا يوجد دفع إلكتروني في هذه النسخة. راجع الطلب قبل إرساله في واتساب.</p></dialog>
+  <dialog id="accountDialog"><div class="dialog-head"><h2 id="accountTitle">حساب تجريبي</h2><button class="close" data-close="accountDialog" aria-label="إغلاق">×</button></div>
+    <p class="note">هذا نموذج تدريب على HTML وليس تسجيلًا حقيقيًا. لا تستخدم كلمة مرور حقيقية؛ لا يتم حفظ كلمات المرور أو إرسالها.</p>
+    <form id="accountForm">
+      <label for="accountName">الاسم<input id="accountName" type="text" placeholder="الاسم التجريبي" required></label>
+      <label for="accountEmail">البريد الإلكتروني<input id="accountEmail" type="email" placeholder="demo@example.com" required></label>
+      <label for="accountPassword">كلمة مرور تجريبية<input id="accountPassword" type="password" minlength="6" required placeholder="6 أحرف على الأقل" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" id="showPassword"> إظهار كلمة المرور</label>
+      <button type="submit" class="gold wide">الدخول إلى الحساب التجريبي</button>
+    </form>
+    <div id="accountWelcome" hidden><p id="welcomeText"></p><button id="logout" class="outline wide">تسجيل الخروج</button></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
